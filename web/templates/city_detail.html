@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ city.name }} 环境详情</h3>
+<p>天气：{{ weather.text if weather else '暂无' }}，温度 {{ weather.temperature if weather else '-' }} °C，湿度 {{ weather.humidity if weather else '-' }}%</p>
+<p>空气质量：AQI {{ air.aqi if air else '-' }}，PM2.5 {{ air.pm25 if air else '-' }} μg/m³</p>
+
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <div class="card">
+      <div class="card-header">温度曲线</div>
+      <div class="card-body">
+        <div id="line" style="height:300px;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 mb-3">
+    <div class="card">
+      <div class="card-header">AQI柱状</div>
+      <div class="card-body">
+        <div id="bar" style="height:300px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <div class="card">
+      <div class="card-header">综合雷达</div>
+      <div class="card-body">
+        <div id="radar" style="height:300px;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6 mb-3">
+    <div class="card">
+      <div class="card-header">污染物占比</div>
+      <div class="card-body">
+        <div id="pie" style="height:300px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const lineChart = echarts.init(document.getElementById('line'));
+lineChart.setOption({{ line_opts|safe }});
+const barChart = echarts.init(document.getElementById('bar'));
+barChart.setOption({{ bar_opts|safe }});
+const radarChart = echarts.init(document.getElementById('radar'));
+radarChart.setOption({{ radar_opts|safe }});
+const pieChart = echarts.init(document.getElementById('pie'));
+pieChart.setOption({{ pie_opts|safe }});
+</script>
+{% endblock %}

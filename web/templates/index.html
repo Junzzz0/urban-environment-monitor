@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">全国AQI热力图</div>
+      <div class="card-body">
+        <div style="height:520px;">{{ map_html|safe }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
